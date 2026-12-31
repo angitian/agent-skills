@@ -1,5 +1,5 @@
-# Devin Skills sync - Windows
-# Copies every skill in skills/ to Devin Desktop's global skills folder.
+# Devin Skills + Rules sync - Windows
+# Copies skills/ to Devin's global skills folder and rules/ to the global rules folder.
 $ErrorActionPreference = "Stop"
 
 $src = Join-Path $PSScriptRoot "skills"
@@ -12,4 +12,16 @@ Copy-Item (Join-Path $src "*") $dest -Recurse -Force
 
 Write-Host "`nSynced skills -> $dest"
 Get-ChildItem $dest -Directory | ForEach-Object { Write-Host "  - $($_.Name)" }
-Write-Host "`nRestart your Devin session to pick up new skills."
+
+# Rules -> %APPDATA%\devin\rules (global rules dir, supports trigger frontmatter)
+$rulesSrc = Join-Path $PSScriptRoot "rules"
+if (Test-Path $rulesSrc) {
+    $rulesDest = Join-Path $env:APPDATA "devin\rules"
+    New-Item -ItemType Directory -Force -Path $rulesDest | Out-Null
+    Copy-Item (Join-Path $rulesSrc "*") $rulesDest -Force
+
+    Write-Host "`nSynced rules -> $rulesDest"
+    Get-ChildItem $rulesDest -File | ForEach-Object { Write-Host "  - $($_.Name)" }
+}
+
+Write-Host "`nRestart your Devin session to pick up new skills/rules."

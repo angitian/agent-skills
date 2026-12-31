@@ -7,9 +7,10 @@ Global skills สำหรับ Devin Desktop บนทุกเครื่อ
 ```
 devin-skills/
 ├── README.md            ← ไฟล์นี้ (provenance + วิธีใช้)
-├── sync.ps1             ← Windows: copy ไป %APPDATA%\devin\skills
-├── sync.sh              ← macOS/Linux: copy ไป ~/.config/devin/skills
-└── skills/<name>/       ← แต่ละสกิล = โฟลเดอร์ (SKILL.md + references/scripts)
+├── sync.ps1             ← Windows: copy ไป %APPDATA%\devin\{skills,rules}
+├── sync.sh              ← macOS/Linux: copy ไป ~/.config/devin/{skills,rules}
+├── skills/<name>/       ← แต่ละสกิล = โฟลเดอร์ (SKILL.md + references/scripts)
+└── rules/<name>.md      ← global rules ไฟล์ละ 1 กติกา (frontmatter trigger)
 ```
 
 ## ติดตั้ง / อัปเดต (ต่อเครื่อง ครั้งเดียวตอนตั้ง แล้ว git pull + sync)
@@ -35,6 +36,19 @@ cd devin-skills && git pull && ./sync.ps1
 | unslop | [heydamir/unslop](https://github.com/heydamir/unslop) → `skills/unslop` | **CC BY 4.0** | ต้องให้ credit Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) + ลิงก์ repo — เครดิตอยู่ใน SKILL.md ของสกิลแล้ว |
 
 ซิงก์ล่าสุด: 2026-12-31 (shallow clone @ main)
+
+## Rules (global rules — เข้า context ทุก session)
+
+`rules/` = global rules ไฟล์ละ 1 กติกา sync ไป `%APPDATA%\devin\rules` (Windows) / `~/.config/devin/rules` (macOS/Linux) — รองรับ frontmatter `trigger: always_on | model_decision | glob | manual`
+
+| กลุ่ม | ไฟล์ | trigger |
+|---|---|---|
+| contract/proxy | `api-contract.md` · `proxy-testing.md` | always_on |
+| DB/data | `db-safety.md` (backup/Alembic/soft-delete scope/UUID) · `data-privacy.md` (PII/secrets) | always_on |
+| code hygiene | `file-size.md` (≤600) · `why-docstrings.md` · `token-lean.md` · `verification-lanes.md` | always_on |
+| เฉพาะบริบท | `adr-decisions.md` · `stale-dev-server.md` · `giant-file-navigation.md` | model_decision |
+
+**กติกาการเขียน rules:** สั้น 3-8 บรรทัด/ตัว · ทั่วไป ไม่ผูกกับโปรเจค (กติกาเฉพาะโปรเจคให้อยู่ใน `AGENTS.md`/`skills` ของโปรเจคนั้น) · always_on คุมให้ ≤8-10 ตัว — rules ทุกตัวเข้า context ทุก session ไม่งั้นกิน context ทุกโปรเจค
 
 ## กติกาการเรียกใช้ (UI review gates)
 
