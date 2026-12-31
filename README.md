@@ -44,9 +44,11 @@ cd devin-skills && git pull && ./sync.ps1
 | กลุ่ม | ไฟล์ | trigger |
 |---|---|---|
 | contract/proxy | `api-contract.md` · `proxy-testing.md` | always_on |
-| DB/data | `db-safety.md` (backup/Alembic/soft-delete scope/UUID) · `data-privacy.md` (PII/secrets) | always_on |
-| code hygiene | `file-size.md` (≤600) · `why-docstrings.md` · `token-lean.md` · `verification-lanes.md` | always_on |
+| data/privacy | `data-privacy.md` (PII/secrets) | always_on |
+| code hygiene | `why-docstrings.md` · `token-lean.md` · `verification-lanes.md` | always_on |
 | เฉพาะบริบท | `adr-decisions.md` · `stale-dev-server.md` · `giant-file-navigation.md` | model_decision |
+
+> ตัดออก: `db-safety.md` (ซ้ำกับกฎ AGENTS.md ของโปรเจค data-pipeline — ไม่มี migration workflow) · `file-size.md` (ขัดกับไฟล์จริงของ SRO — 41 ไฟล์เกิน 600 บรรทัดอยู่แล้ว; อ่านไฟล์ใหญ่ใช้ `giant-file-navigation` แทน)
 
 **กติกาการเขียน rules:** สั้น 3-8 บรรทัด/ตัว · ทั่วไป ไม่ผูกกับโปรเจค (กติกาเฉพาะโปรเจคให้อยู่ใน `AGENTS.md`/`skills` ของโปรเจคนั้น) · always_on คุมให้ ≤8-10 ตัว — rules ทุกตัวเข้า context ทุก session ไม่งั้นกิน context ทุกโปรเจค
 
