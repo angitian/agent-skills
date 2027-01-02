@@ -3,6 +3,18 @@
 ใช้ใน **Step 2** ของ `/system-flow-ux` หลังอ่าน ground truth แล้ว — output ของขั้นนี้คือตารางนี้ + mermaid
 ห้าม invent route/role — ทุก gap เขียน `[TBD]` / `[ASSUMPTION: ...]`
 
+## 0. เลือกระดับ matrix
+
+- routes ≤ 25 → matrix ราย route ตรง ๆ
+- **routes > 25 → จัดกลุ่ม route ก่อน** แล้ว matrix ระดับกลุ่ม (Step 2 ของ SKILL.md):
+
+| Group | Routes ที่รวม | เหตุผลที่รวมกัน |
+|---|---|---|
+| (เช่น `PUBLIC`, `ONBOARDING`, `HOME`, `CORE`, `OPERATIONS`, `EXECUTIVE/ADMIN`, `LEGACY`) | (route list จริง) | (เข้าถึงกลุ่ม role ใกล้กัน / สิทธิ์เดียวกัน / lifecycle เดียวกัน) |
+
+- กลุ่มที่ตั้งต้องสะท้อนบริบทจริงของโปรเจค ไม่ใช่ยึดตัวอย่าง — ห้าม hard-code ชื่อโปรเจคอื่น
+- ต่อจากนี้ matrix ระดับกลุ่ม; รายละเอียด per-route อยู่ที่ per-screen spec (Step 3)
+
 ## 1. Role & Entry Matrix
 
 | Role | Allowed routes | Landing & restore target | Denied fallback | Session/timeout |

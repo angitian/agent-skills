@@ -37,3 +37,15 @@
 - **ข้อมูลเก่า (stale):** ระบุวันที่อัปเดตล่าสุด ไม่ซ่อน ไม่ปนกับของใหม่
 - **empty:** แสดง "invitation to act" — คำแนะนำสิ่งที่ทำได้ ไม่ใช่แค่กราฟว่าง
 - ห้ามใช้สีเดียวกับข้อมูลปกติเพื่อบอก "ไม่ครบ" — ต้องมีข้อความประกอบ (color alone ใช้ไม่ได้)
+
+## 5. Role × data granularity (บังคับใน Step 4)
+
+ทุก dashboard/table/form ต้องมีตารางนี้กำกับ เพื่อกัน surface ที่ห้ามมีข้อมูลรายบุคคล:
+
+| Role/กลุ่มผู้ใช้ | Row-level (รายบุคคล) | Aggregate | Anonymized | หมายเหตุ/ข้อจำกัด |
+|---|---|---|---|---|
+| (role จาก ground truth) | ✓/✗ | ✓/✗ | ✓/✗ | (เช่น write role, consent requirement) |
+
+- granularity ต้องสอดคล้องกับ role matrix ใน Step 2 — ถ้าขัดกัน ให้ flag เป็น finding (Critical/Major)
+- surface ที่เปิด public / share / executive ต้องระบุชัดเจนว่า **ห้ามมีข้อมูลรายบุคคล**
+- ถ้าโปรเจคมีข้อบังคับ PDPA/student data: ให้ระบุเงื่อนไข row-level (เช่น ต้องมี consent + key) ในช่องหมายเหตุ

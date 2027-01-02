@@ -3,6 +3,15 @@
 ใช้ใน **Step 3 + Step 5** ของ `/system-flow-ux` — 1 ไฟล์ต่อ 1 หน้า ลง `.devin/system-flow/screens/<screen>.md`
 สั้นและ testable — ถ้าต้องเขียนเกิน 1 หน้า ให้นึกว่ากำลังทำ checklist ไม่ใช่ทำเอกสาร
 
+## Tier (Step 3 — ทำก่อนเขียน spec)
+
+| Tier | เกณฑ์ | ผลผลิต |
+|---|---|---|
+| P0/P1 | core user journey (role หลัก, high-traffic, business-critical) | spec เต็มตาม template ด้านล่าง |
+| P2 | legacy / redirect shell / ground truth ยังไม่พร้อม | route note 3–5 บรรทัด (ด้านล่าง) |
+
+- verdict/severity ของ audit อิง P0/P1 เป็นหลัก
+
 ## <Screen Name>
 
 | Field | คำอธิบาย |
@@ -32,6 +41,21 @@
 - [ ] **offline/draft** — เก็บ draft ยังไง, คืน state ไหม
 - [ ] **contrast** AA/AAA + **reduced-motion** (อ้างอิง `web-design-guidelines` @ 434b7f9)
 - [ ] **touch target** ≥ 48dp / **kiosk font** ≥ 32sp (ถ้าโปรเจคกำหนด)
+
+## P2 — Route Note (3–5 บรรทัด)
+
+สำหรับ legacy / redirect shell / surface ที่ ground truth ยังไม่พร้อม — **ไม่ต้อง spec เต็ม**:
+
+```markdown
+# <Route> — <Screen>
+
+| Field | คำอธิบาย |
+|---|---|
+| Route | <path> |
+| Tier/flags | P2 · mock/redirect/dev-gated/school-scope-gate/PDPA-sensitive (ตามจริง) |
+| Status | ใช้งานจริง / mock / legacy / กำลังย้าย |
+| หมายเหตุ | 3–5 บรรทัด: ใครใช้, ไปต่อที่ไหน, gap ที่ควรรู้ (เช่น ไม่มี role guard, ยัง mock) |
+```
 
 ## Acceptance (testable)
 
