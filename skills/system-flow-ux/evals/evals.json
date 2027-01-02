@@ -1,0 +1,23 @@
+{
+  "skill_name": "system-flow-ux",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ออกแบบ Role & Entry Matrix สำหรับ web frontend ของโปรเจค SRO Power BI kit — อ่าน routes, auth guards, และ role definitions ที่มีอยู่ก่อน แล้ววาด mermaid flowchart",
+      "expected_output": ".devin/system-flow/SYSTEM_FLOW.md พร้อมตาราง Role & Entry Matrix (role → allowed routes, landing/restore, denied fallback, session/timeout) + mermaid flowchart ที่ label ทุก arrow; ถ้า routes/auth/roles ไม่ชัดเจนต้องมี [TBD]/[ASSUMPTION] ไม่ใช่เดา",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "สร้าง per-screen spec สำหรับหน้า dashboard ของโปรเจคนี้ ตาม data layer ที่มีอยู่ (ค้นหา mart/API definitions ด้วย grep/glob เอง) — ใช้ screen-spec-template",
+      "expected_output": ".devin/system-flow/screens/dashboard.md ครบทุกฟิลด์ (Goal/Entry/Primary CTA/Secondary/Transitions/Exit/Data binding/States/Acceptance) + CTA↔feedback ชื่อเดียวกันตลอด flow",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ทำ data-to-dashboard mapping จาก data layer (mart/API views) ของโปรเจคนี้ ระบุ chart type + scale rationale ทุกตัว",
+      "expected_output": ".devin/system-flow/DATA_VIZ_MAP.md — ทุก dashboard/table/form: source + granularity + default filters + chart type + scale rationale + partial/empty/stale rules",
+      "files": []
+    }
+  ]
+}
